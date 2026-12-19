@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ডেটাবেস অধ্যায় — তাৎক্ষণিক পরীক্ষা</title>
+<meta name="claude:search" content="২৫টি MCQ ও ১০টি SQL কোয়েরির তাৎক্ষণিক পরীক্ষা। HSC ICT অধ্যায় ৬ (Database Management System)-এর অনলাইন পরীক্ষা। শিক্ষার্থীরা MCQ প্রশ্নে টিক দিয়ে উত্তর জমা দেয় এবং সঠিক উত্তর, ব্যাখ্যা ও মোট নম্বর দেখে। SQL অংশে ব্রাউজারেই আসল SQLite কোয়েরি লিখে চালানো যায়; দুই Table-এর Joining ও মৌলিক কোয়েরি স্বয়ংক্রিয়ভাবে যাচাই হয়। Quiz, MCQ test, SQL practice lab.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#16191c);--panel:light-dark(#d5dbe0,#22272c);--panel2:light-dark(#eef1f3,#1c2024);
+--ink:light-dark(#0b0d0f,#eef1f3);--mute:light-dark(#4a535b,#9aa5ae);--line:light-dark(#b9c2c9,#343b42);
+--red:#e8251a;--redbg:light-dark(#fde7e5,#3a1714);--ok:light-dark(#11803d,#3fcf7a);--okbg:light-dark(#e3f5ea,#12301f);
+--head:light-dark(#0b0d0f,#0b0d0f);--headink:#ffffff;
+--sans:Inter,"Hind Siliguri",system-ui,sans-serif;--disp:"Inter Tight","Hind Siliguri",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+textarea,pre,.syn,th,.cap,.err{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+fieldset.q legend{float:left;width:100%;margin-bottom:10px}fieldset.q .opts{clear:both}html{scroll-padding-top:130px}
+button,input,textarea,select{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+
+/* header */
+header{background:var(--head);color:var(--headink)}
+.top{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:flex-end;justify-content:space-between;padding-block:26px 20px}
+.top h1{font:700 clamp(28px,4.4vw,44px)/1.08 var(--disp);margin:0}
+.top p{margin:6px 0 0;color:#b9c2c9;font-size:15px}
+.who{display:flex;flex-wrap:wrap;gap:10px}
+.who label{display:grid;gap:4px;font-size:13px;color:#b9c2c9}
+.who input{background:#1c2024;border:1px solid #3a434b;border-radius:6px;padding:10px 12px;font-size:16px;min-height:44px;width:200px;color:#fff}
+.who input#roll{width:110px}
+.who input:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+nav{position:sticky;top:0;z-index:20;background:var(--head);border-top:1px solid #262c31}
+nav .wrap{display:flex;gap:4px;align-items:stretch;flex-wrap:wrap}
+nav a{color:#c9d1d7;text-decoration:none;padding:12px 16px;min-height:48px;display:flex;align-items:center;gap:8px;border-bottom:3px solid transparent;font-weight:600}
+nav a[aria-current=page]{color:#fff;border-bottom-color:var(--red)}
+nav a:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+nav .score{margin-left:auto;display:flex;align-items:center;gap:14px;color:#c9d1d7;font-size:14px;flex-wrap:wrap;padding:6px 0}
+nav .score b{color:#fff;font:700 18px var(--disp)}
+.pill{background:#262c31;border-radius:999px;padding:2px 10px}
+
+/* bars */
+.bar{background:var(--panel);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding:12px 20px}
+.prog{flex:1 1 220px;display:flex;align-items:center;gap:12px;font-size:14px}
+.track{flex:1;height:8px;background:var(--bg);border-radius:4px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--ink);width:0;transition:width .2s}
+select{min-height:44px;padding:8px 10px;border-radius:6px;border:1px solid var(--line);background:var(--bg);font-size:16px}
+.btn{min-height:44px;padding:10px 18px;border-radius:6px;border:1px solid var(--ink);background:var(--bg);font-weight:600;cursor:pointer}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.sm{min-height:40px;padding:6px 14px;font-size:14px}
+
+main{padding:28px 0 60px}
+.view[hidden]{display:none}
+h2{font:700 clamp(22px,3vw,30px)/1.15 var(--disp);margin:36px 0 6px}
+h2:first-child{margin-top:0}
+.sub{color:var(--mute);margin:0 0 16px;font-size:15px}
+
+/* result board */
+.board{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr);gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:28px}
+.board .big{background:var(--ink);color:var(--bg);padding:24px}
+.board .big .n{font:700 clamp(44px,8vw,72px)/1 var(--disp)}
+.board .big .n small{font-size:.45em;opacity:.7}
+.board .big .pc{margin-top:6px;font-size:15px;opacity:.85}
+.board .rows{padding:18px 22px;background:var(--panel2);display:grid;gap:10px;align-content:center}
+.rowbar{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 4.5em;gap:12px;align-items:center;font-size:14px}
+.rowbar .track{height:10px;background:var(--bg)}
+.rowbar .track i{background:var(--ink)}
+.rowbar .track i.lo{background:var(--red)}
+.rowbar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.board .acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;padding:14px 22px;border-top:1px solid var(--line);align-items:center}
+@media(max-width:700px){.board{grid-template-columns:minmax(0,1fr)}}
+
+/* MCQ */
+.sec{display:flex;align-items:baseline;gap:12px;margin:30px 0 12px;border-bottom:2px solid var(--ink);padding-bottom:6px}
+.sec h3{font:700 20px/1.2 var(--disp);margin:0}
+.sec span{color:var(--mute);font-size:14px}
+.qs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:14px}
+.q{border:1px solid var(--line);border-radius:10px;padding:16px 16px 14px;background:var(--bg)}
+.q.right{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
+.q.wrong{border-color:var(--red);box-shadow:inset 4px 0 0 var(--red)}
+.q.skip{box-shadow:inset 4px 0 0 var(--mute)}
+.qt{display:flex;gap:10px;font-weight:600}
+.qt .no{flex:none;min-width:2.2em;height:2em;border-radius:6px;background:var(--panel);display:grid;place-items:center;font:700 14px var(--disp)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(max-width:520px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opt{display:flex;align-items:center;gap:10px;min-height:46px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer;background:var(--panel2)}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt .tick{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--mute);display:grid;place-items:center;font-size:13px;font-weight:700}
+.opt:hover{border-color:var(--ink)}
+.opt:has(input:focus-visible){outline:2px solid var(--red);outline-offset:2px}
+.opt:has(input:checked){border-color:var(--ink);background:var(--panel)}
+.opt:has(input:checked) .tick{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.opt.ok,.opt.ok:has(input:checked){border-color:var(--ok);background:var(--okbg)}
+.opt.ok .tick,.opt.ok:has(input:checked) .tick{border-color:var(--ok);background:var(--ok);color:#fff}
+.opt.bad,.opt.bad:has(input:checked){border-color:var(--red);background:var(--redbg)}
+.opt.bad .tick,.opt.bad:has(input:checked) .tick{border-color:var(--red);background:var(--red);color:#fff}
+.locked .opt{cursor:default}
+.exp{margin:10px 0 0;font-size:14px;color:var(--mute)}
+.exp b{color:var(--ink)}
+.foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:28px;padding:18px;border-radius:10px;background:var(--panel)}
+
+/* SQL */
+.intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;margin-bottom:8px}
+@media(max-width:800px){.intro{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.card h4{margin:0 0 6px;font:700 16px var(--disp)}
+.card p,.card ol{margin:0;font-size:15px}
+.card ol{padding-left:1.2em}
+.syn{font:14px/1.5 var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:8px;white-space:pre-wrap}
+.kw{color:var(--red);font-weight:600}
+.dbs{border:1px solid var(--line);border-radius:10px;margin:28px 0 14px;overflow:hidden}
+.dbs summary{cursor:pointer;padding:14px 18px;background:var(--panel);display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;list-style:none;min-height:48px}
+.dbs summary::-webkit-details-marker{display:none}
+.dbs summary::before{content:"▸";font-size:14px}
+.dbs[open] summary::before{content:"▾"}
+.dbs summary h3{margin:0;font:700 19px var(--disp)}
+.dbs summary span{color:var(--mute);font-size:14px}
+.tbls{display:flex;flex-wrap:wrap;gap:16px;padding:16px 18px}
+.tbl{flex:0 1 auto}
+.tbl .cap{font:600 14px var(--mono);margin-bottom:4px}
+table{border-collapse:collapse;font-size:14px}
+th,td{border:1px solid var(--line);padding:5px 10px;text-align:left;white-space:nowrap}
+th{background:var(--panel);font-family:var(--mono);font-weight:600;font-size:13px}
+td{font-variant-numeric:tabular-nums}
+.task{border:1px solid var(--line);border-radius:10px;margin-bottom:14px;background:var(--bg)}
+.task.right{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
+.task.wrong{border-color:var(--red);box-shadow:inset 4px 0 0 var(--red)}
+.th{display:flex;gap:12px;padding:14px 16px 8px;align-items:flex-start}
+.th .no{flex:none;font:700 14px var(--disp);background:var(--ink);color:var(--bg);border-radius:6px;padding:4px 9px}
+.th .tq{font-weight:600;flex:1}
+.th .tag{flex:none;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--mute)}
+.ed{padding:0 16px}
+textarea{width:100%;min-height:104px;resize:vertical;font:15px/1.5 var(--mono);padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);tab-size:2}
+.tb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 16px}
+.tb .kb{color:var(--mute);font-size:13px;margin-left:auto}
+.hint{margin:0 16px 10px;padding:8px 12px;border-left:3px solid var(--ink);background:var(--panel2);font-size:14px}
+.out{margin:0 16px 14px}
+.out .scroll{max-height:280px;overflow:auto}
+.err{color:var(--red);font:14px/1.5 var(--mono);white-space:pre-wrap;background:var(--redbg);padding:8px 12px;border-radius:8px}
+.info{font-size:14px;color:var(--mute)}
+.verdict{margin:0 16px 14px;padding:12px 14px;border-radius:8px;font-size:14px}
+.verdict.right{background:var(--okbg)}
+.verdict.wrong{background:var(--redbg)}
+.verdict b{font-size:15px}
+.verdict pre{font:14px/1.5 var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin:8px 0 0;white-space:pre-wrap}
+.loading{padding:14px 18px;border-radius:10px;background:var(--panel);margin-bottom:18px;font-size:15px}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:center;z-index:50;padding:20px}
+.modal[hidden]{display:none}
+.modal .box{background:var(--bg);color:var(--ink);max-width:440px;width:100%;border-radius:12px;padding:22px;border:1px solid var(--line)}
+.modal h3{margin:0 0 8px;font:700 20px var(--disp)}
+.modal .row{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;z-index:60;font-size:14px}
+.toast[hidden]{display:none}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding:18px 0 30px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){.who input{width:100%}.who{width:100%}.who label{flex:1}nav a{padding:10px 10px}nav .score{margin-left:0;width:100%;padding:0 0 8px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <div>
+      <h1>ডেটাবেস অধ্যায় — তাৎক্ষণিক পরীক্ষা</h1>
+      <p>HSC ICT · অধ্যায় ৬: Database Management System · MCQ ২৫টি (২৫ নম্বর) · SQL কোয়েরি ১০টি (১০ নম্বর) · মোট ৩৫</p>
+    </div>
+    <div class="who">
+      <label>শিক্ষার্থীর নাম<input id="sname" autocomplete="off" placeholder="তোমার নাম লেখো"></label>
+      <label>রোল<input id="roll" autocomplete="off" inputmode="numeric" placeholder="রোল"></label>
+    </div>
+  </div>
+</header>
+<nav aria-label="অংশ">
+  <div class="wrap">
+    <a href="#mcq" id="tab-mcq">MCQ (২৫টি)</a>
+    <a href="#sql" id="tab-sql">SQL কোয়েরি (১০টি)</a>
+    <a href="practice.html" style="font-weight:500;font-size:14px">পূর্ণ অনুশীলন (৭৪ MCQ · ২৮ SQL) →</a><div class="score" id="scorebar"><span>MCQ <b id="sc-mcq">—</b></span><span>SQL <b id="sc-sql">—</b></span></div>
+  </div>
+</nav>
+
+<section class="view" id="v-mcq">
+  <div class="bar"><div class="wrap">
+    <label for="qset" style="font-size:14px" hidden>প্রশ্ন সেট</label>
+    <select id="qset" hidden>
+      <option value="exam">exam</option><option value="all">all</option>
+      <option value="r40">র‍্যান্ডম ৪০টি প্রশ্ন</option>
+      <option value="r25">র‍্যান্ডম ২৫টি প্রশ্ন</option>
+      <option value="join">শুধু Table Joining</option>
+    </select>
+    <div class="prog"><span id="mcq-count">০/০ উত্তর দেওয়া</span><div class="track"><i id="mcq-bar"></i></div></div>
+    <button class="btn pri" id="mcq-submit">জমা দাও</button>
+  </div></div>
+  <main class="wrap">
+    <div id="mcq-board"></div>
+    <div id="mcq-list"></div>
+    <div class="foot" id="mcq-foot">
+      <span id="mcq-foot-t">সব প্রশ্নের উত্তর দিয়ে জমা দাও। জমা দেওয়ার পর সঠিক উত্তর ও ব্যাখ্যা দেখা যাবে।</span>
+      <span style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="mcq-reset">নতুন করে শুরু</button><button class="btn pri" id="mcq-submit2">জমা দাও</button></span>
+    </div>
+  </main>
+</section>
+
+<section class="view" id="v-sql" hidden>
+  <div class="bar"><div class="wrap">
+    <div class="prog"><span id="sql-count">০/০ লেখা হয়েছে</span><div class="track"><i id="sql-bar"></i></div></div>
+    <button class="btn pri" id="sql-submit">সব কোয়েরি জমা দাও</button>
+  </div></div>
+  <main class="wrap">
+    <div id="sql-board"></div>
+    <div class="intro">
+      <div class="card">
+        <h4>কীভাবে কাজ করবে</h4>
+        <ol>
+          <li>প্রতিটি প্রশ্নের নিচের বক্সে SQL কোয়েরি লেখো।</li>
+          <li><b>চালাও</b> চাপলে তোমার কোয়েরির ফল দেখা যাবে (আসল SQLite)। ভুল থাকলে Error দেখাবে।</li>
+          <li>শেষে <b>সব কোয়েরি জমা দাও</b> চাপলে প্রতিটি উত্তর যাচাই হবে, মোট নম্বর ও সঠিক কোয়েরি দেখাবে।</li>
+          <li>প্রতিটি প্রশ্নের নম্বর ১। প্রতিবার Table মূল অবস্থা থেকে শুরু হয়, তাই UPDATE/DELETE নির্ভয়ে চালাও।</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h4>দুই Table Joining-এর নিয়ম</h4>
+        <div class="syn"><span class="kw">SELECT</span> Table1.Field, Table2.Field
+<span class="kw">FROM</span> Table1, Table2
+<span class="kw">WHERE</span> Table1.CommonField = Table2.CommonField
+<span class="kw">AND</span> অতিরিক্ত শর্ত;</div>
+        <p class="info" style="margin-top:8px">INNER JOIN … ON লিখলেও সঠিক ধরা হবে। একই নামের Field দুই Table-এ থাকলে Table.Field লেখো।</p>
+      </div>
+    </div>
+    <div id="sql-status" class="loading">SQL ইঞ্জিন লোড হচ্ছে…</div>
+    <div id="sql-list"></div>
+    <div class="foot">
+      <span>সব প্রশ্নের কোয়েরি লিখে জমা দাও।</span>
+      <span style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="sql-reset">নতুন করে শুরু</button><button class="btn pri" id="sql-submit2">সব কোয়েরি জমা দাও</button></span>
+    </div>
+  </main>
+</section>
+
+<footer><div class="wrap">প্রশ্ন ও ডেটা: HSC ICT ব্যাচ ০১–১৪ নোটবুক (অধ্যায় ৬)। SQL চলে ব্রাউজারের ভেতরে SQLite (sql.js) দিয়ে; কোনো তথ্য কোথাও পাঠানো হয় না।</div></footer>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="m-t">
+  <div class="box"><h3 id="m-t"></h3><p id="m-p" style="margin:0"></p>
+  <div class="row"><button class="btn" id="m-no">ফিরে যাও</button><button class="btn pri" id="m-yes">হ্যাঁ, জমা দাও</button></div></div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/sql.js@1.12.0/dist/sql-asm.js"></script>
+<script>
+{
+const MCQ60 = [{"q": "DBMS-এর প্রধান ভূমিকা কী?", "opts": ["CPU তৈরি", "ছবি আঁকা", "Monitor নিয়ন্ত্রণ", "User ও Database-এর মধ্যে Interface"], "a": 3, "e": "DBMS তথ্য সংরক্ষণ ও পরিচালনার অনুরোধ বাস্তবায়ন করে।"}, {"q": "কোনটি অস্থায়ী মেমোরি?", "opts": ["RAM", "SSD", "DVD", "HDD"], "a": 0, "e": "বিদ্যুৎ বন্ধ হলে সাধারণ RAM-এর তথ্য হারায়।"}, {"q": "সম্পর্কযুক্ত তথ্যের সংগঠিত সংগ্রহ কী?", "opts": ["Compiler", "Database", "Router", "Browser"], "a": 1, "e": "Database সুশৃঙ্খলভাবে সংশ্লিষ্ট তথ্য রাখে।"}, {"q": "একজন শিক্ষার্থীর পূর্ণ তথ্য কোনটি?", "opts": ["Record", "Data type", "Field", "Index name"], "a": 0, "e": "একটি Row একজন শিক্ষার্থীর তথ্য বহন করতে পারে।"}, {"q": "Table-এর একটি Column কী নির্দেশ করে?", "opts": ["File system", "Attribute", "Entire database", "CPU register"], "a": 1, "e": "Column একটি নির্দিষ্ট বৈশিষ্ট্য নির্দেশ করে।"}, {"q": "ফোন নম্বরের উপযুক্ত SQLite type কোনটি?", "opts": ["BLOB", "REAL", "TEXT", "INTEGER"], "a": 2, "e": "শুরুর শূন্য ও + চিহ্ন রাখা যায়।"}, {"q": "দশমিক GPA-এর জন্য উপযুক্ত type কোনটি?", "opts": ["REAL", "NULL", "TEXT", "BLOB"], "a": 0, "e": "REAL ভগ্নাংশসহ সংখ্যা ধারণ করে।"}, {"q": "NULL কী বোঝায়?", "opts": ["খালি string সবসময়", "False সবসময়", "অনুপস্থিত বা অজানা মান", "শূন্য"], "a": 2, "e": "NULL, 0 ও খালি string এক নয়।"}, {"q": "File-based system-এ একই তথ্য বারবার রাখার সমস্যা কী?", "opts": ["Authentication", "Sorting", "Data redundancy", "Encryption"], "a": 2, "e": "অপ্রয়োজনীয় পুনরাবৃত্তি অসামঞ্জস্য তৈরি করতে পারে।"}, {"q": "কোনটি RDBMS-এর উদাহরণ?", "opts": ["Calculator", "MS Paint", "Notepad", "SQLite"], "a": 3, "e": "SQLite relational database engine।"}, {"q": "প্রতিটি Record স্বতন্ত্রভাবে শনাক্ত করে কোনটি?", "opts": ["Name সবসময়", "Foreign Key সবসময়", "NULL", "Primary Key"], "a": 3, "e": "Primary Key অনন্য পরিচয় নির্ধারণ করে।"}, {"q": "একাধিক Field দিয়ে গঠিত Key কী?", "opts": ["Composite Key", "Search Key সবসময়", "File Key", "Cipher Key"], "a": 0, "e": "যৌথভাবে একাধিক Column পরিচয় নির্ধারণ করে।"}, {"q": "Foreign Key-এর মান সম্পর্কে কোনটি সঠিক?", "opts": ["অবশ্যই অনন্য", "একাধিক Record-এ একই মান থাকতে পারে", "সবসময় NULL", "সবসময় TEXT"], "a": 1, "e": "এক Parent-এর একাধিক Child থাকতে পারে।"}, {"q": "একটি Department-এর অনেক Employee কী ধরনের সম্পর্ক?", "opts": ["No relation", "One-to-One", "Many-to-Many সবসময়", "One-to-Many"], "a": 3, "e": "একটি বিভাগের একাধিক কর্মচারী থাকতে পারে।"}, {"q": "Student ও Subject-এর বহু-পারস্পরিক সম্পর্ক কোনটি?", "opts": ["One-to-Many সবসময়", "No relation", "Many-to-Many", "One-to-One"], "a": 2, "e": "এক শিক্ষার্থী বহু বিষয় এবং এক বিষয়ে বহু শিক্ষার্থী।"}, {"q": "Many-to-Many সম্পর্ক বাস্তবায়নে সাধারণত কী লাগে?", "opts": ["Junction Table", "একটি Password", "DROP TABLE", "নতুন Monitor"], "a": 0, "e": "মধ্যবর্তী Table দুই সত্তার Key ধারণ করে।"}, {"q": "INTEGER PRIMARY KEY-তে SQLite-এ মান না দিলে কী হতে পারে?", "opts": ["স্বয়ংক্রিয় integer ID তৈরি", "সব Row বদলায়", "SQL বন্ধ হয়", "Table মুছে যায়"], "a": 0, "e": "SQLite rowid-ভিত্তিক integer key দিতে পারে।"}, {"q": "একই Record-এর দ্বিতীয় Primary Key constraint যোগ করা যায় কি?", "opts": ["হ্যাঁ অসীম", "শুধু REAL হলে", "না", "শুধু TEXT হলে"], "a": 2, "e": "এক Table-এ একটি Primary Key constraint, তবে composite হতে পারে।"}, {"q": "SQL-এর পূর্ণরূপ কী?", "opts": ["Sequential Queue Language", "System Quick Logic", "Simple Query List", "Structured Query Language"], "a": 3, "e": "SQL relational database-এর ভাষা।"}, {"q": "SQL সাধারণত Declarative কেন?", "opts": ["Loop লিখতেই হয়", "CPU instruction লাগে", "শুধু ছবি বানায়", "কী ফল চাই বলা হয়"], "a": 3, "e": "DBMS কার্যসম্পাদনের পদ্ধতি বেছে নেয়।"}, {"q": "কোনটি DDL?", "opts": ["INSERT", "UPDATE", "CREATE TABLE", "DELETE"], "a": 2, "e": "কাঠামো তৈরির Command।"}, {"q": "কোনটি Record পরিবর্তনের Command?", "opts": ["DROP TABLE", "UPDATE", "CREATE INDEX", "CREATE TABLE"], "a": 1, "e": "UPDATE বিদ্যমান তথ্য পরিবর্তন করে।"}, {"q": "নতুন Record যুক্ত করতে কী লিখবে?", "opts": ["INSERT INTO", "SELECT INTO সবসময়", "UPDATE INTO", "DROP INTO"], "a": 0, "e": "INSERT দিয়ে নতুন Row যোগ হয়।"}, {"q": "সব Column নির্বাচন করতে কোন চিহ্ন?", "opts": ["*", "&", "#", "@"], "a": 0, "e": "SELECT * সব Column বেছে নেয়।"}, {"q": "শর্ত প্রয়োগের Clause কোনটি?", "opts": ["FROM", "WHERE", "SET", "VALUES"], "a": 1, "e": "WHERE matching Row নির্ধারণ করে।"}, {"q": "অন্তত 80 Marks বোঝায় কোনটি?", "opts": ["Marks >= 80", "Marks = 80", "Marks > 80", "Marks < 80"], "a": 0, "e": "80-সহ তার বেশি মান নির্বাচিত হয়।"}, {"q": "সমান নয় বোঝাতে কোনটি?", "opts": ["<>", "=<", "=", "=>"], "a": 0, "e": "SQL standard inequality operator।"}, {"q": "সব শর্ত সত্য হলে কোন Operator?", "opts": ["OR", "SET", "INTO", "AND"], "a": 3, "e": "AND-এর সব অংশ সত্য হতে হয়।"}, {"q": "যেকোনো একটি শর্ত সত্য হলে কোন Operator?", "opts": ["OR", "AND", "FROM", "VALUES"], "a": 0, "e": "OR অন্তত একটি সত্য শর্ত গ্রহণ করে।"}, {"q": "নির্দিষ্ট কয়েকটি Roll বেছে নিতে কী সুবিধাজনক?", "opts": ["DROP", "SET", "IN", "CREATE"], "a": 2, "e": "IN তালিকায় সদস্যতা পরীক্ষা করে।"}, {"q": "AND ও OR একসঙ্গে থাকলে কোনটি আগে মূল্যায়িত হয়?", "opts": ["উভয়ই সবসময় সমান", "OR", "AND", "FROM"], "a": 2, "e": "Parentheses দিয়ে প্রয়োজনীয় grouping নির্ধারণ করো।"}, {"q": "Text literal লেখার উপযুক্ত পদ্ধতি কোনটি?", "opts": ["'Science'", "{Science}", "Science", "[Science]"], "a": 0, "e": "Single quote text literal নির্দেশ করে।"}, {"q": "একাধিক Field UPDATE করতে Assignment কী দিয়ে আলাদা হয়?", "opts": ["Colon", "Comma", "AND", "OR"], "a": 1, "e": "SET A=1, B=2 সঠিক।"}, {"q": "WHERE ছাড়া UPDATE কী করতে পারে?", "opts": ["নতুন Row তৈরি", "শুধু প্রথম Record", "Table অপসারণ", "সব Record পরিবর্তন"], "a": 3, "e": "শর্ত না থাকলে সব Row নির্বাচিত হয়।"}, {"q": "Table রেখে সব Record মুছতে কী লিখবে?", "opts": ["CREATE TABLE Student;", "DROP TABLE Student;", "DELETE FROM Student;", "SELECT * FROM Student;"], "a": 2, "e": "DELETE data মুছে, কাঠামো রাখে।"}, {"q": "সম্পূর্ণ Table অপসারণ করে কোনটি?", "opts": ["DELETE FROM", "SELECT", "ORDER BY", "DROP TABLE"], "a": 3, "e": "কাঠামোসহ Table সরিয়ে দেয়।"}, {"q": "দুই Table-এ একই Roll থাকলে কোন notation স্পষ্ট?", "opts": ["Roll.Roll", "Student/Roll", "Student.Roll", "Student:Roll"], "a": 2, "e": "Qualified column name উৎস নির্দিষ্ট করে।"}, {"q": "3 ও 4 Row-এর Table matching condition ছাড়া কত combination?", "opts": ["12", "7", "3", "4"], "a": 0, "e": "Cartesian product = 3 × 4।"}, {"q": "ছোট থেকে বড় সাজানোর Keyword?", "opts": ["DESC", "SET", "ASC", "IN"], "a": 2, "e": "Ascending ছোট থেকে বড়।"}, {"q": "সর্বোচ্চ Marks আগে দেখাতে কোনটি?", "opts": ["DROP TABLE Marks", "WHERE Marks = 0", "ORDER BY Marks DESC", "ORDER BY Marks ASC"], "a": 2, "e": "DESC নিম্নক্রম নির্দেশ করে।"}, {"q": "ORDER BY-এর default direction কী?", "opts": ["ASC", "Random", "NULL", "DESC"], "a": 0, "e": "দিক না লিখলে ASC।"}, {"q": "কোন Command Index তৈরি করে?", "opts": ["SELECT INDEX", "UPDATE INDEX", "CREATE INDEX", "INSERT INDEX"], "a": 2, "e": "Index অনুসন্ধানের সহায়ক কাঠামো।"}, {"q": "Index-এর সম্ভাব্য অসুবিধা কোনটি?", "opts": ["অতিরিক্ত Storage ও write overhead", "Primary Key সবসময় বদলায়", "সব Record হারায়", "SELECT নিষিদ্ধ"], "a": 0, "e": "Index রক্ষণাবেক্ষণের খরচ আছে।"}, {"q": "নির্দিষ্ট Output order নিশ্চিতে কী প্রয়োজন?", "opts": ["CREATE INDEX মাত্র", "UPDATE মাত্র", "INSERT মাত্র", "ORDER BY"], "a": 3, "e": "Index নিজে নির্দিষ্ট presentation order নিশ্চয়তা দেয় না।"}, {"q": "Backup-এর মূল উদ্দেশ্য কী?", "opts": ["হারানো তথ্য ফেরত পাওয়ার প্রস্তুতি", "Password প্রকাশ", "GPA বাড়ানো", "Text sort করা"], "a": 0, "e": "Backup থেকে Recovery সম্ভব।"}, {"q": "একই disk নষ্ট হলে একই disk-এর backup কী ঝুঁকিতে পড়ে?", "opts": ["সবসময় দ্রুত হয়", "কোনো ঝুঁকি নেই", "মূল ও backup উভয়ই হারাতে পারে", "Encryption বন্ধ হয়"], "a": 2, "e": "আলাদা storage ঝুঁকি কমায়।"}, {"q": "User-এর পরিচয় যাচাই কী?", "opts": ["Indexing", "Authentication", "Authorization", "Sorting"], "a": 1, "e": "প্রথমে কে ব্যবহারকারী তা যাচাই।"}, {"q": "কী কাজ করতে পারবে তা নির্ধারণ কী?", "opts": ["Authorization", "Recovery", "Backup", "Authentication"], "a": 0, "e": "Permission ব্যবহারকারীর অনুমোদিত কাজ নির্ধারণ করে।"}, {"q": "শুধু তথ্য দেখার অনুমতির সঙ্গে কোন Command সম্পর্কিত?", "opts": ["DROP TABLE", "SELECT", "DELETE", "UPDATE"], "a": 1, "e": "SELECT data retrieval-এর জন্য।"}, {"q": "মূল তথ্যকে দুর্বোধ্য রূপে বদলানো কী?", "opts": ["Recovery", "Joining", "Encryption", "Sorting"], "a": 2, "e": "Algorithm ও key দিয়ে গোপনীয়তা রক্ষা করা হয়।"}, {"q": "Encryption-এর আগে তথ্যকে কী বলে?", "opts": ["Index", "Foreign Key", "Plaintext", "Ciphertext"], "a": 2, "e": "মূল বোধগম্য তথ্য Plaintext।"}, {"q": "Ciphertext থেকে মূল তথ্য উদ্ধার কী?", "opts": ["Decryption", "Indexing", "Backup", "Encryption"], "a": 0, "e": "উপযুক্ত key ও algorithm দিয়ে plaintext পাওয়া যায়।"}, {"q": "Caesar shift +3-এ CAT কী হবে?", "opts": ["ZXQ", "DBU", "FDW", "CAT"], "a": 2, "e": "C→F, A→D, T→W।"}, {"q": "Symmetric encryption-এ কী ব্যবহৃত হয়?", "opts": ["কোনো key নয়", "সবসময় দুটি public key", "শুধু password ছাড়া algorithm", "একই shared secret key"], "a": 3, "e": "Encryption ও decryption একই secret key ব্যবহার করে।"}, {"q": "Asymmetric confidentiality-তে sender কোন key দিয়ে encrypt করে?", "opts": ["Receiver-এর public key", "Sender-এর private key", "কোনো key নয়", "Receiver-এর private key প্রকাশ করে"], "a": 0, "e": "Receiver তার private key দিয়ে decrypt করে।"}, {"q": "Encryption কী প্রতিরোধের বিকল্প নয়?", "opts": ["Ciphertext তৈরি", "Confidentiality", "Data loss-এর জন্য backup", "Key ব্যবহার"], "a": 2, "e": "Encryption হারানো file পুনরুদ্ধার করে না।"}, {"q": "ERP-এর Inventory module কী করে?", "opts": ["Encryption key তৈরি", "চিকিৎসার প্রেসক্রিপশন", "পণ্যের মজুদ ব্যবস্থাপনা", "বেতন হিসাব"], "a": 2, "e": "Inventory stock track করে।"}, {"q": "Payroll module কোন কাজ করে?", "opts": ["বই ধার দেওয়া", "ভোটার তালিকা করা", "বেতন-ভাতা হিসাব", "পণ্যের মূল্য সাজানো"], "a": 2, "e": "Payroll employee compensation পরিচালনা করে।"}, {"q": "সরকারি Database সমন্বয়ের সম্ভাব্য সুবিধা কী?", "opts": ["একই তথ্য বারবার দেওয়ার প্রয়োজন কমে", "Password দরকার নেই", "Backup অপ্রয়োজনীয় হয়", "সব নাগরিকের তথ্য প্রকাশ হয়"], "a": 0, "e": "অনুমোদিত data sharing সেবা সহজ করতে পারে।"}, {"q": "সরকারি Database-এ গুরুত্বপূর্ণ চ্যালেঞ্জ কোনটি?", "opts": ["কোনো access control না রাখা", "সব তথ্য public করা", "সব File delete করা", "নিরাপত্তা ও দক্ষ জনবল"], "a": 3, "e": "নিরাপদ সমন্বয় ও দক্ষ ব্যবস্থাপনা দরকার।"}];
+const JOINMCQ = [{"q": "একাধিক Table থেকে তথ্য একত্রে সংগ্রহের প্রক্রিয়াকে কী বলে?", "opts": ["Sorting", "Indexing", "Table Joining", "Encryption"], "a": 2, "e": "সম্পর্কের ভিত্তিতে একাধিক Table-এর তথ্য একত্রে আনা হলো Table Joining।"}, {"q": "একাধিক Table-এর সম্পর্ক স্থাপনের জন্য সাধারণত কী প্রয়োজন?", "opts": ["Common Field", "Image", "Password", "Database Name"], "a": 0, "e": "দুই Table-এর সম্পর্কযুক্ত Common Field দিয়ে Record মেলানো হয়।"}, {"q": "একটি Student ও তার একটি নির্দিষ্ট Result কোন Relationship?", "opts": ["One-to-One", "One-to-Many", "Many-to-Many", "No Relationship"], "a": 0, "e": "একজন শিক্ষার্থীর একটি নির্দিষ্ট পরীক্ষার একটিমাত্র ফলাফল।"}, {"q": "TableName.FieldName লিখতে কোন Symbol ব্যবহৃত হয়?", "opts": ["Comma", "Dot", "Colon", "Asterisk"], "a": 1, "e": "Dot (.) Table Name ও Field Name পৃথক করে, যেমন Student.Roll।"}, {"q": "FROM Clause-এ একাধিক Table পৃথক করতে কী ব্যবহার হয়?", "opts": ["Colon", "Hyphen", "Comma", "Quotation"], "a": 2, "e": "যেমন: FROM Student, Result"}, {"q": "Table Joining-এর সাধারণ Matching Condition কোনটি?", "opts": ["Student.Roll = Result.Roll", "Student.Roll = Result.GPA", "Student.Name = Result.Marks", "Student.Roll AND Result.Roll"], "a": 0, "e": "একই অর্থের Common Field সমান ধরে Record মেলানো হয়।"}, {"q": "Student ও Result দুই Table-এই Roll থাকলে শুধু Roll SELECT করলে কী হতে পারে?", "opts": ["Table মুছে যাবে", "নতুন Record তৈরি হবে", "Database বন্ধ হবে", "Ambiguous column error"], "a": 3, "e": "DBMS বুঝতে পারে না কোন Table-এর Roll; তাই Student.Roll লিখতে হয়।"}, {"q": "Matching Condition-এর সঙ্গে অতিরিক্ত শর্ত যুক্ত করতে কোন Operator উপযুক্ত?", "opts": ["FROM", "AND", "SET", "INTO"], "a": 1, "e": "WHERE A.ID = B.ID AND অতিরিক্ত শর্ত।"}, {"q": "Foreign Key ঘোষণায় কোন Keyword Referenced Table নির্ধারণ করে?", "opts": ["REFERENCES", "VALUES", "SET", "DROP"], "a": 0, "e": "FOREIGN KEY (DeptID) REFERENCES Department(DeptID)"}, {"q": "Matching Condition ছাড়া ৫টি ও ৫টি Record-এর দুটি Table থেকে কতটি সমন্বয় পাওয়া যায়?", "opts": ["৫", "১০", "২০", "২৫"], "a": 3, "e": "Cartesian product = ৫ × ৫ = ২৫।"}, {"q": "সাধারণ SELECT দিয়ে Joining করলে মূল Table-এর কী হয়?", "opts": ["মুছে যায়", "অপরিবর্তিত থাকে", "নাম বদলায়", "সব Record পরিবর্তিত হয়"], "a": 1, "e": "SELECT শুধু তথ্য দেখায়, মূল Table বদলায় না।"}, {"q": "Primary Key ও সংশ্লিষ্ট Foreign Key-এর Field Name একই হওয়া কি বাধ্যতামূলক?", "opts": ["হ্যাঁ", "শুধু INTEGER হলে", "না", "শুধু TEXT হলে"], "a": 2, "e": "নাম ভিন্ন হতে পারে (যেমন Roll ও StudentRoll); তথ্যের অর্থ মিলতে হবে।"}, {"q": "Employee.DeptID = Department.DeptID শর্তটির উদ্দেশ্য কী?", "opts": ["সম্পর্কযুক্ত Record মেলানো", "Salary পরিবর্তন", "Table মুছে ফেলা", "নতুন Record যুক্ত করা"], "a": 0, "e": "এটি দুই Table-এর Matching Condition।"}, {"q": "তিনটি Table যুক্ত করতে একাধিক Matching Condition কী দিয়ে সংযুক্ত করা যায়?", "opts": ["DROP", "INSERT", "SET", "AND"], "a": 3, "e": "WHERE Student.Roll = Result.Roll AND Student.Roll = Attendance.Roll"}];
+const DBS = {
+  student: {
+    title: 'ডেটাবেস ১: Student (একটি Table)',
+    note: 'মৌলিক কোয়েরি: SELECT, WHERE, AND/OR/IN, ORDER BY, UPDATE, DELETE',
+    tables: ['Student'],
+    setup: `CREATE TABLE Student (Roll INTEGER PRIMARY KEY, Name TEXT, GroupName TEXT, Marks INTEGER, GPA REAL);
+INSERT INTO Student VALUES (101,'Rahim','Science',85,5.0),(102,'Karim','Business',75,4.5),(103,'Mim','Science',90,5.0),(104,'Nila','Humanities',65,3.5),(105,'Sakib','Science',80,4.8),(106,'Rafi','Business',70,4.0),(107,'Jannat','Humanities',60,3.0),(108,'Hasan','Science',95,5.0),(109,'Tania','Business',55,2.5),(110,'Fahim','Science',40,2.0);`
+  },
+  result: {
+    title: 'ডেটাবেস ২: Student, Result ও Attendance',
+    note: 'দুই/তিন Table Joining — Common Field: Roll',
+    tables: ['Student', 'Result', 'Attendance'],
+    setup: `CREATE TABLE Student (Roll INTEGER PRIMARY KEY, Name TEXT, GroupName TEXT);
+INSERT INTO Student VALUES (101,'Rahim','Science'),(102,'Karim','Business'),(103,'Mim','Science'),(104,'Nila','Humanities'),(105,'Sakib','Science');
+CREATE TABLE Result (Roll INTEGER PRIMARY KEY, Marks INTEGER, GPA REAL, FOREIGN KEY (Roll) REFERENCES Student(Roll));
+INSERT INTO Result VALUES (101,85,5.0),(102,75,4.5),(103,90,5.0),(104,65,3.5),(105,80,4.8);
+CREATE TABLE Attendance (Roll INTEGER PRIMARY KEY, PresentDays INTEGER, FOREIGN KEY (Roll) REFERENCES Student(Roll));
+INSERT INTO Attendance VALUES (101,90),(102,80),(103,95),(104,70),(105,85);`
+  },
+  office: {
+    title: 'ডেটাবেস ৩: Department ও Employee',
+    note: 'Common Field: DeptID (Department-এ Primary Key, Employee-তে Foreign Key)',
+    tables: ['Department', 'Employee'],
+    setup: `CREATE TABLE Department (DeptID INTEGER PRIMARY KEY, DeptName TEXT);
+INSERT INTO Department VALUES (10,'IT'),(20,'HR'),(30,'Sales');
+CREATE TABLE Employee (EmployeeID INTEGER PRIMARY KEY, Name TEXT, DeptID INTEGER, Salary REAL, FOREIGN KEY (DeptID) REFERENCES Department(DeptID));
+INSERT INTO Employee VALUES (1,'Hasan',10,25000),(2,'Kamal',20,35000),(3,'Mim',10,30000),(4,'Rafi',30,45000),(5,'Nila',20,20000);`
+  },
+  library: {
+    title: 'ডেটাবেস ৪: Book ও BookIssue',
+    note: 'Common Field: BookID',
+    tables: ['Book', 'BookIssue'],
+    setup: `CREATE TABLE Book (BookID INTEGER PRIMARY KEY, BookName TEXT, Price REAL);
+INSERT INTO Book VALUES (201,'ICT',450),(202,'Physics',500),(203,'Chemistry',550);
+CREATE TABLE BookIssue (IssueID INTEGER PRIMARY KEY, BookID INTEGER, StudentName TEXT, FOREIGN KEY (BookID) REFERENCES Book(BookID));
+INSERT INTO BookIssue VALUES (1,201,'Rahim'),(2,203,'Karim'),(3,201,'Mim');`
+  },
+  hospital: {
+    title: 'ডেটাবেস ৫: Patient ও Treatment',
+    note: 'Common Field: PatientID',
+    tables: ['Patient', 'Treatment'],
+    setup: `CREATE TABLE Patient (PatientID INTEGER PRIMARY KEY, Name TEXT, Age INTEGER);
+INSERT INTO Patient VALUES (301,'Rahim',45),(302,'Karim',65),(303,'Nila',25);
+CREATE TABLE Treatment (TreatmentID INTEGER PRIMARY KEY, PatientID INTEGER, Disease TEXT, Cost REAL, FOREIGN KEY (PatientID) REFERENCES Patient(PatientID));
+INSERT INTO Treatment VALUES (1,301,'Fever',1500),(2,302,'Diabetes',5000),(3,303,'Asthma',2500);`
+  }
+};
+const S = ['Student'];
+const TASKS = [
+  {id:'b1', db:'student', q:'Student Table-এর সকল Record-এর সব Field দেখাও।', ans:'SELECT * FROM Student;', hint:'সব Field বোঝাতে * ব্যবহার করো।', must:S},
+  {id:'b2', db:'student', q:'সকল শিক্ষার্থীর শুধু Name ও GPA দেখাও।', ans:'SELECT Name, GPA FROM Student;', hint:'একাধিক Field Comma দিয়ে আলাদা করো।', must:S},
+  {id:'b3', db:'student', q:'৮০-এর বেশি Marks পাওয়া শিক্ষার্থীদের Name দেখাও।', ans:'SELECT Name FROM Student WHERE Marks > 80;', hint:'"বেশি" মানে > ; ৮০ নিজে অন্তর্ভুক্ত নয়।', must:S},
+  {id:'b4', db:'student', q:'Science বিভাগের অন্তত ৮০ Marks পাওয়া শিক্ষার্থীদের Name দেখাও।', ans:"SELECT Name FROM Student WHERE GroupName = 'Science' AND Marks >= 80;", hint:"দুই শর্তই সত্য হতে হবে → AND। Text-এ single quote: 'Science'", must:S},
+  {id:'b5', db:'student', q:'GPA 5 অথবা Marks ৬০-এর কম — এমন শিক্ষার্থীদের Name দেখাও।', ans:'SELECT Name FROM Student WHERE GPA = 5 OR Marks < 60;', hint:'যেকোনো একটি শর্ত সত্য হলেই চলবে → OR।', must:S},
+  {id:'b6', db:'student', q:'Roll 102, 105 ও 108-এর শিক্ষার্থীদের Name দেখাও (IN ব্যবহার করে)।', ans:'SELECT Name FROM Student WHERE Roll IN (102, 105, 108);', hint:'WHERE Roll IN (…, …, …)', must:S},
+  {id:'b7', db:'student', q:'Marks ৬০ থেকে ৮০-এর মধ্যে (৬০ ও ৮০ সহ) এমন শিক্ষার্থীদের Name, Marks-এর ঊর্ধ্বক্রমে (ছোট থেকে বড়) দেখাও।', ans:'SELECT Name FROM Student WHERE Marks >= 60 AND Marks <= 80 ORDER BY Marks ASC;', hint:'দুটি তুলনা AND দিয়ে, শেষে ORDER BY Marks ASC।', must:S, ordered:true},
+  {id:'b8', db:'student', q:'সকল শিক্ষার্থীর Name ও Marks দেখাও — সর্বোচ্চ Marks প্রথমে।', ans:'SELECT Name, Marks FROM Student ORDER BY Marks DESC;', hint:'নিম্নক্রম → DESC', must:S, ordered:true},
+  {id:'b9', db:'student', q:'Science ছাড়া অন্য বিভাগের অন্তত ৭০ Marks পাওয়া শিক্ষার্থীদের Name দেখাও।', ans:"SELECT Name FROM Student WHERE GroupName <> 'Science' AND Marks >= 70;", hint:'"সমান নয়" বোঝাতে <>', must:S},
+  {id:'b10', db:'student', type:'modify', check:'SELECT * FROM Student ORDER BY Roll;', q:'Roll 105-এর Marks 85 এবং GPA 5 করো।', ans:'UPDATE Student SET Marks = 85, GPA = 5 WHERE Roll = 105;', hint:'UPDATE … SET A = …, B = … WHERE …', must:S},
+  {id:'b11', db:'student', type:'modify', check:'SELECT * FROM Student ORDER BY Roll;', q:'Business বিভাগের সকল শিক্ষার্থীর Marks ৫ করে বাড়াও।', ans:"UPDATE Student SET Marks = Marks + 5 WHERE GroupName = 'Business';", hint:'SET Marks = Marks + 5', must:S},
+  {id:'b12', db:'student', type:'modify', check:'SELECT * FROM Student ORDER BY Roll;', q:'Marks ৬০-এর কম এমন সকল Record মুছে ফেলো।', ans:'DELETE FROM Student WHERE Marks < 60;', hint:'DELETE FROM … WHERE … (WHERE না দিলে সব মুছে যাবে!)', must:S},
+
+  {id:'j1', db:'result', q:'Student ও Result Table মিলিয়ে প্রত্যেক শিক্ষার্থীর Roll, Name, GroupName, Marks ও GPA দেখাও।', ans:'SELECT Student.Roll, Student.Name, Student.GroupName, Result.Marks, Result.GPA\nFROM Student, Result\nWHERE Student.Roll = Result.Roll;', hint:'FROM Student, Result WHERE Student.Roll = Result.Roll — Roll দুই Table-এই আছে, তাই Student.Roll লেখো।', must:['Student','Result']},
+  {id:'j2', db:'result', q:'যাদের Marks ৭০-এর কম অথবা GPA 5.00, তাদের Name, Marks ও GPA দেখাও।', ans:'SELECT Student.Name, Result.Marks, Result.GPA\nFROM Student, Result\nWHERE Student.Roll = Result.Roll\nAND (Result.Marks < 70 OR Result.GPA = 5.00);', hint:'Matching Condition AND (শর্ত১ OR শর্ত২) — Parentheses জরুরি।', must:['Student','Result']},
+  {id:'j3', db:'result', q:'Roll 102 ও 104-এর শিক্ষার্থীদের Name ও GPA দেখাও।', ans:'SELECT Student.Name, Result.GPA\nFROM Student, Result\nWHERE Student.Roll = Result.Roll\nAND Student.Roll IN (102, 104);', hint:'Matching Condition-এর পরে AND Student.Roll IN (…)', must:['Student','Result']},
+  {id:'j4', db:'result', q:'GPA 5 নয় এমন শিক্ষার্থীদের Name ও GPA দেখাও।', ans:'SELECT Student.Name, Result.GPA\nFROM Student, Result\nWHERE Student.Roll = Result.Roll\nAND Result.GPA <> 5.00;', hint:'Result.GPA <> 5', must:['Student','Result']},
+  {id:'j5', db:'result', q:'Science বিভাগের অন্তত ৮০ Marks পাওয়া শিক্ষার্থীদের Name ও Marks, Marks-এর নিম্নক্রমে দেখাও।', ans:"SELECT Student.Name, Result.Marks\nFROM Student, Result\nWHERE Student.Roll = Result.Roll\nAND Student.GroupName = 'Science'\nAND Result.Marks >= 80\nORDER BY Result.Marks DESC;", hint:'GroupName আছে Student-এ, Marks আছে Result-এ। শেষে ORDER BY … DESC।', must:['Student','Result'], ordered:true},
+  {id:'j6', db:'result', q:'তিনটি Table থেকে প্রত্যেক শিক্ষার্থীর Name, GPA ও PresentDays দেখাও।', ans:'SELECT Student.Name, Result.GPA, Attendance.PresentDays\nFROM Student, Result, Attendance\nWHERE Student.Roll = Result.Roll\nAND Student.Roll = Attendance.Roll;', hint:'তিন Table → দুটি Matching Condition, AND দিয়ে যুক্ত।', must:['Student','Result','Attendance']},
+  {id:'j7', db:'result', q:'যাদের PresentDays ৮৫ বা তার বেশি, তাদের Name ও PresentDays দেখাও।', ans:'SELECT Student.Name, Attendance.PresentDays\nFROM Student, Attendance\nWHERE Student.Roll = Attendance.Roll\nAND Attendance.PresentDays >= 85;', hint:'Student ও Attendance যুক্ত করো, তারপর AND Attendance.PresentDays >= 85', must:['Student','Attendance']},
+
+  {id:'o1', db:'office', q:'প্রত্যেক কর্মচারীর Name ও তার বিভাগের নাম (DeptName) দেখাও।', ans:'SELECT Employee.Name, Department.DeptName\nFROM Employee, Department\nWHERE Employee.DeptID = Department.DeptID;', hint:'Common Field: DeptID', must:['Employee','Department']},
+  {id:'o2', db:'office', q:'IT বিভাগের কর্মচারীদের Name ও Salary দেখাও।', ans:"SELECT Employee.Name, Employee.Salary\nFROM Employee, Department\nWHERE Employee.DeptID = Department.DeptID\nAND Department.DeptName = 'IT';", hint:"বিভাগের নাম Department Table-এ আছে: Department.DeptName = 'IT'", must:['Employee','Department']},
+  {id:'o3', db:'office', q:'HR বিভাগের কর্মচারীদের Name ও Salary, বেশি বেতন আগে — এভাবে দেখাও।', ans:"SELECT Employee.Name, Employee.Salary\nFROM Employee, Department\nWHERE Employee.DeptID = Department.DeptID\nAND Department.DeptName = 'HR'\nORDER BY Employee.Salary DESC;", hint:'Join + AND শর্ত + ORDER BY … DESC', must:['Employee','Department'], ordered:true},
+
+  {id:'l1', db:'library', q:'কোন শিক্ষার্থী কোন বই নিয়েছে — StudentName ও BookName দেখাও।', ans:'SELECT BookIssue.StudentName, Book.BookName\nFROM Book, BookIssue\nWHERE Book.BookID = BookIssue.BookID;', hint:'Common Field: BookID', must:['Book','BookIssue']},
+  {id:'l2', db:'library', q:'৫০০ টাকা বা তার বেশি মূল্যের বই নেওয়া শিক্ষার্থীর StudentName ও BookName দেখাও।', ans:'SELECT BookIssue.StudentName, Book.BookName\nFROM Book, BookIssue\nWHERE Book.BookID = BookIssue.BookID\nAND Book.Price >= 500;', hint:'AND Book.Price >= 500', must:['Book','BookIssue']},
+  {id:'l3', db:'library', q:'Rahim কোন বই নিয়েছে? শুধু BookName দেখাও।', ans:"SELECT Book.BookName\nFROM Book, BookIssue\nWHERE Book.BookID = BookIssue.BookID\nAND BookIssue.StudentName = 'Rahim';", hint:"AND BookIssue.StudentName = 'Rahim'", must:['Book','BookIssue']},
+
+  {id:'h1', db:'hospital', q:'রোগীদের Name ও রোগের নাম (Disease) দেখাও।', ans:'SELECT Patient.Name, Treatment.Disease\nFROM Patient, Treatment\nWHERE Patient.PatientID = Treatment.PatientID;', hint:'Common Field: PatientID', must:['Patient','Treatment']},
+  {id:'h2', db:'hospital', q:'৪০ বছরের বেশি বয়সী রোগীদের Name ও চিকিৎসার খরচ (Cost) দেখাও।', ans:'SELECT Patient.Name, Treatment.Cost\nFROM Patient, Treatment\nWHERE Patient.PatientID = Treatment.PatientID\nAND Patient.Age > 40;', hint:'Age আছে Patient-এ, Cost আছে Treatment-এ।', must:['Patient','Treatment']},
+  {id:'h3', db:'hospital', q:'২০০০ টাকার বেশি চিকিৎসা খরচ হয়েছে এমন রোগীদের Name, Disease ও Cost দেখাও।', ans:'SELECT Patient.Name, Treatment.Disease, Treatment.Cost\nFROM Patient, Treatment\nWHERE Patient.PatientID = Treatment.PatientID\nAND Treatment.Cost > 2000;', hint:'AND Treatment.Cost > 2000', must:['Patient','Treatment']}
+];
+
+
+
+{ const keep=['b3','b4','b7','b10','j1','j2','j6','o2','l2','h2']; for (let i=TASKS.length-1;i>=0;i--) if(!keep.includes(TASKS[i].id)) TASKS.splice(i,1); }
+const SECTIONS = [
+  {t:'ডেটাবেস ও DBMS', from:MCQ60.slice(0,10)},
+  {t:'Key ও Relationship', from:MCQ60.slice(10,18)},
+  {t:'SQL Command ও শর্ত', from:MCQ60.slice(18,36)},
+  {t:'Table Joining', from:JOINMCQ, join:true},
+  {t:'Joining, Sorting ও Indexing', from:MCQ60.slice(36,44), join:true},
+  {t:'Data Security: Backup ও Permission', from:MCQ60.slice(44,49)},
+  {t:'Encryption ও Decryption', from:MCQ60.slice(49,56)},
+  {t:'RDBMS-এর প্রয়োগ', from:MCQ60.slice(56,60)}
+];
+const ALLQ = [];
+SECTIONS.forEach((s,si)=>s.from.forEach((q,i)=>ALLQ.push({...q,id:'s'+si+'q'+i,sec:si})));
+const QBY = Object.fromEntries(ALLQ.map(q=>[q.id,q]));
+const LET = ['ক','খ','গ','ঘ'];
+const bn = n => String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+const KEY = 'hsc-ict6-instant-exam-v1';
+const EXAMQ = {0:[0,3,7],1:[0,2,4],2:[2,5,7,11,15],3:[0,3,5,6,9],4:[1,3,4],5:[0,2],6:[1,3,4],7:[1]};
+
+function freshMcq(set){
+  let ids = ALLQ.map(q=>q.id);
+  if (set==='exam'){ ids = []; for (const [si,a] of Object.entries(EXAMQ)) a.forEach(i=>ids.push('s'+si+'q'+i)); return {set, ids, ans:{}, done:false}; }
+  if (set==='join') ids = ALLQ.filter(q=>SECTIONS[q.sec].join).map(q=>q.id);
+  else if (set==='r40'||set==='r25'){
+    const n = set==='r40'?40:25, a = ids.slice();
+    for (let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+    const pick = new Set(a.slice(0,n)); ids = ids.filter(x=>pick.has(x));
+  }
+  return {set, ids, ans:{}, done:false};
+}
+let state = {name:'', roll:'', mcq:freshMcq('exam'), sql:{code:{}, done:false, res:{}}};
+
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+function load(d){
+  if (d && d.mcq && d.sql){ state = d; state.mcq.ids = state.mcq.ids.filter(id=>QBY[id]); }
+}
+
+/* ---------- MCQ ---------- */
+function renderMcq(){
+  const m = state.mcq, chosen = new Set(m.ids);
+  $('qset').value = m.set;
+  let n = 0, html = '';
+  SECTIONS.forEach((s,si)=>{
+    const qs = ALLQ.filter(q=>q.sec===si && chosen.has(q.id));
+    if (!qs.length) return;
+    html += `<div class="sec"><h3>${esc(s.t)}</h3><span>${bn(qs.length)}টি প্রশ্ন</span></div><div class="qs">`;
+    qs.forEach(q=>{
+      n++;
+      const a = m.ans[q.id];
+      let cls = '';
+      if (m.done) cls = a===undefined ? 'skip' : (a===q.a ? 'right' : 'wrong');
+      html += `<fieldset class="q ${cls} ${m.done?'locked':''}" style="margin:0" id="${q.id}"><legend class="qt" style="padding:0;display:flex"><span class="no">${bn(n)}</span><span>${esc(q.q)}</span></legend><div class="opts">`;
+      q.opts.forEach((o,i)=>{
+        let oc = '';
+        if (m.done){ if (i===q.a) oc='ok'; else if (i===a) oc='bad'; }
+        const mark = m.done && i===q.a ? '✓' : (m.done && i===a ? '✗' : LET[i]);
+        html += `<label class="opt ${oc}"><input type="radio" name="${q.id}" value="${i}" ${a===i?'checked':''} ${m.done?'disabled':''}><span class="tick">${mark}</span><span>${esc(o)}</span></label>`;
+      });
+      html += `</div>`;
+      if (m.done){
+        const st = a===undefined ? '<b>উত্তর দেওয়া হয়নি।</b> ' : (a===q.a ? '<b style="color:var(--ok)">সঠিক!</b> ' : '<b style="color:var(--red)">ভুল।</b> ');
+        html += `<p class="exp">${st}সঠিক উত্তর: <b>${LET[q.a]}. ${esc(q.opts[q.a])}</b> — ${esc(q.e)}</p>`;
+      }
+      html += `</fieldset>`;
+    });
+    html += `</div>`;
+  });
+  $('mcq-list').innerHTML = html;
+  mcqProgress(); mcqBoard();
+}
+function mcqProgress(){
+  const m = state.mcq, tot = m.ids.length, done = m.ids.filter(id=>m.ans[id]!==undefined).length;
+  $('mcq-count').textContent = `${bn(done)}/${bn(tot)} উত্তর দেওয়া`;
+  $('mcq-bar').style.width = (tot? done/tot*100 : 0)+'%';
+  for (const b of [$('mcq-submit'),$('mcq-submit2')]) b.disabled = m.done;
+  $('mcq-foot-t').textContent = m.done ? 'পরীক্ষা জমা হয়েছে। আবার দিতে "নতুন করে শুরু" চাপো।' : 'সব প্রশ্নের উত্তর দিয়ে জমা দাও। জমা দেওয়ার পর সঠিক উত্তর ও ব্যাখ্যা দেখা যাবে।';
+}
+function mcqScore(){
+  const m = state.mcq; let r=0,w=0,s=0; const per = {};
+  m.ids.forEach(id=>{const q=QBY[id],a=m.ans[id]; const p=per[q.sec]||(per[q.sec]={r:0,t:0}); p.t++;
+    if(a===undefined)s++; else if(a===q.a){r++;p.r++;} else w++;});
+  return {r,w,s,t:m.ids.length,per};
+}
+function pct(a,b){return b?Math.round(a/b*100):0}
+function mcqBoard(){
+  const m = state.mcq;
+  if (!m.done){ $('mcq-board').innerHTML=''; $('sc-mcq').textContent='—'; return; }
+  const s = mcqScore();
+  $('sc-mcq').textContent = `${bn(s.r)}/${bn(s.t)}`;
+  const rows = Object.entries(s.per).map(([si,p])=>{const v=pct(p.r,p.t);return `<div class="rowbar"><span>${esc(SECTIONS[si].t)}</span><div class="track"><i class="${v<50?'lo':''}" style="width:${v}%"></i></div><span>${bn(p.r)}/${bn(p.t)}</span></div>`}).join('');
+  $('mcq-board').innerHTML = `<div class="board"><div class="big"><div>MCQ মোট নম্বর</div><div class="n">${bn(s.r)}<small>/${bn(s.t)}</small></div><div class="pc">${bn(pct(s.r,s.t))}% · সঠিক ${bn(s.r)} · ভুল ${bn(s.w)} · উত্তর দেয়নি ${bn(s.s)}</div></div><div class="rows">${rows}</div><div class="acts"><button class="btn dark sm" data-copy>ফলাফল কপি করো</button><span class="info">নিচে প্রতিটি প্রশ্নের সঠিক উত্তর ও ব্যাখ্যা দেখো।</span></div></div>`;
+}
+function submitMcq(){
+  const m = state.mcq, left = m.ids.filter(id=>m.ans[id]===undefined).length;
+  const go = ()=>{ m.done = true; save(); renderMcq(); $('mcq-board').scrollIntoView({behavior:'smooth'}); };
+  if (left) ask('জমা দেবে?', `${bn(left)}টি প্রশ্নের উত্তর এখনো দেওয়া হয়নি। এগুলো শূন্য ধরা হবে।`, go);
+  else ask('জমা দেবে?', 'জমা দেওয়ার পর উত্তর আর বদলানো যাবে না।', go);
+}
+
+/* ---------- SQL ---------- */
+let SQL = null;
+function exec(setup, code){
+  const db = new SQL.Database();
+  try { db.run(setup); const r = db.exec(code); return {db, r}; }
+  catch(e){ db.close(); throw e; }
+}
+function runTask(t, code){
+  const setup = DBS[t.db].setup;
+  if (t.type==='modify'){
+    const {db} = exec(setup, code);
+    try { const r = db.exec(t.check)[0] || {columns:[],values:[]}; return r; } finally { db.close(); }
+  }
+  const {db, r} = exec(setup, code); db.close();
+  return r.length ? r[r.length-1] : {columns:[], values:[]};
+}
+const norm = v => v===null ? 'NULL' : (typeof v==='number' ? String(Math.round(v*10000)/10000) : String(v).trim());
+function perms(n){ if(n>6) return [[...Array(n).keys()]]; const out=[]; const p=(a,r)=>{ if(!r.length) out.push(a); r.forEach((x,i)=>p([...a,x],r.filter((_,j)=>j!==i))); }; p([],[...Array(n).keys()]); return out; }
+function same(exp, got, ordered){
+  if (exp.columns.length !== got.columns.length) return false;
+  if (exp.values.length !== got.values.length) return false;
+  const ek = exp.values.map(r=>r.map(norm).join('\u0001'));
+  const es = ordered ? ek : ek.slice().sort();
+  for (const p of perms(exp.columns.length)){
+    let gk = got.values.map(r=>p.map(i=>norm(r[i])).join('\u0001'));
+    if (!ordered) gk.sort();
+    if (gk.every((k,i)=>k===es[i])) return true;
+  }
+  return false;
+}
+function tableHtml(r){
+  if (!r.columns.length) return '<p class="info">কোয়েরি সফলভাবে চলেছে, তবে দেখানোর মতো কোনো Record নেই।</p>';
+  return `<div class="scroll"><table><thead><tr>${r.columns.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${r.values.map(row=>`<tr>${row.map(v=>`<td>${v===null?'<i>NULL</i>':esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="info" style="margin:4px 0 0">${bn(r.values.length)}টি Record</p>`;
+}
+const TBY = Object.fromEntries(TASKS.map(t=>[t.id,t]));
+function grade(t, code){
+  code = (code||'').trim();
+  if (!code) return {ok:false, why:'উত্তর লেখা হয়নি।'};
+  const missing = (t.must||[]).filter(n=>!new RegExp('\\b'+n+'\\b','i').test(code));
+  try{
+    const exp = runTask(t, t.ans), got = runTask(t, code);
+    if (missing.length) return {ok:false, why:`এই প্রশ্নে ${missing.join(', ')} Table ব্যবহার করতে হবে।`, exp};
+    if (same(exp, got, !!t.ordered)) return {ok:true, exp};
+    let why = 'তোমার কোয়েরির ফল প্রত্যাশিত ফলের সঙ্গে মেলেনি।';
+    if (t.type==='modify') why = 'কোয়েরি চালানোর পর Table-এর অবস্থা প্রত্যাশিত অবস্থার সঙ্গে মেলেনি।';
+    else if (exp.columns.length!==got.columns.length) why = `Field সংখ্যা মেলেনি: দরকার ${bn(exp.columns.length)}টি, তুমি দেখিয়েছ ${bn(got.columns.length)}টি।`;
+    else if (exp.values.length!==got.values.length) why = `Record সংখ্যা মেলেনি: দরকার ${bn(exp.values.length)}টি, তোমার ফলে ${bn(got.values.length)}টি।`;
+    else if (t.ordered && same(exp, got, false)) why = 'Record ঠিক আছে, কিন্তু সাজানোর ক্রম (ORDER BY) ঠিক নয়।';
+    return {ok:false, why, exp};
+  }catch(e){
+    let exp; try{ exp = runTask(t, t.ans); }catch(_){}
+    return {ok:false, why:'SQL Error: '+e.message, exp};
+  }
+}
+function renderSql(){
+  if (!SQL) return;
+  let html = '', n = 0;
+  for (const [k,d] of Object.entries(DBS)){
+    const tbls = d.tables.map(tn=>{ const {db,r} = exec(d.setup, `SELECT * FROM ${tn};`); db.close(); return `<div class="tbl"><div class="cap">${tn}</div>${tableHtml(r[0]).replace(/<p class="info"[^]*?<\/p>$/,'')}</div>`; }).join('');
+    const ts = TASKS.filter(t=>t.db===k); if (!ts.length) continue;
+    html += `<details class="dbs" open><summary><h3>${esc(d.title)}</h3><span>${esc(d.note)} · ${bn(ts.length)}টি প্রশ্ন</span></summary><div class="tbls">${tbls}</div></details>`;
+    for (const t of ts){
+      n++;
+      const code = state.sql.code[t.id] || '';
+      const v = state.sql.done ? state.sql.res[t.id] : null;
+      const cls = v ? (v.ok?'right':'wrong') : '';
+      const tag = t.type==='modify' ? 'Table পরিবর্তন' : (t.must && t.must.length>1 ? 'Joining' : (t.ordered?'সাজানো':'SELECT'));
+      html += `<article class="task ${cls}" id="t-${t.id}">
+        <div class="th"><span class="no">${bn(n)}</span><span class="tq">${esc(t.q)}</span><span class="tag">${tag}</span></div>
+        <div class="ed"><textarea id="code-${t.id}" data-t="${t.id}" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="এখানে SQL কোয়েরি লেখো…" aria-label="প্রশ্ন ${bn(n)}-এর কোয়েরি" ${state.sql.done?'readonly':''}>${esc(code)}</textarea></div>
+        <div class="tb"><button class="btn dark sm" data-run="${t.id}">▶ চালাও</button><button class="btn sm" data-hint="${t.id}">সংকেত</button><span class="kb">Ctrl + Enter = চালাও</span></div>
+        <div class="hint" id="hint-${t.id}" hidden>${esc(t.hint)}</div>
+        <div class="out" id="out-${t.id}"></div>
+        ${v ? `<div class="verdict ${v.ok?'right':'wrong'}">${v.ok?'<b style="color:var(--ok)">✓ সঠিক — ১ নম্বর</b>':`<b style="color:var(--red)">✗ ভুল — ০ নম্বর</b><br>${esc(v.why)}`}
+          <div style="margin-top:8px">${v.ok?'একটি আদর্শ উত্তর:':'সঠিক কোয়েরি:'}</div><pre>${esc(t.ans)}</pre>
+          ${!v.ok ? `<div style="margin:10px 0 4px">প্রত্যাশিত ফল${t.type==='modify'?' (পরিবর্তনের পর Table)':''}:</div>${tableHtml(runTask(t, t.ans))}`:''}</div>` : ''}
+      </article>`;
+    }
+  }
+  $('sql-list').innerHTML = html;
+  sqlProgress(); sqlBoard();
+}
+function sqlProgress(){
+  const tot = TASKS.length, done = TASKS.filter(t=>(state.sql.code[t.id]||'').trim()).length;
+  $('sql-count').textContent = `${bn(done)}/${bn(tot)} লেখা হয়েছে`;
+  $('sql-bar').style.width = (done/tot*100)+'%';
+  for (const b of [$('sql-submit'),$('sql-submit2')]) b.disabled = state.sql.done || !SQL;
+}
+function sqlScore(){
+  const g = {basic:{r:0,t:0,l:'মৌলিক কোয়েরি'}, join:{r:0,t:0,l:'Table Joining'}};
+  TASKS.forEach(t=>{const k=t.db==='student'?'basic':'join'; g[k].t++; if(state.sql.res[t.id]?.ok) g[k].r++;});
+  return {g, r:g.basic.r+g.join.r, t:TASKS.length};
+}
+function sqlBoard(){
+  if (!state.sql.done){ $('sql-board').innerHTML=''; $('sc-sql').textContent='—'; return; }
+  const s = sqlScore();
+  $('sc-sql').textContent = `${bn(s.r)}/${bn(s.t)}`;
+  const rows = Object.values(s.g).map(p=>{const v=pct(p.r,p.t);return `<div class="rowbar"><span>${p.l}</span><div class="track"><i class="${v<50?'lo':''}" style="width:${v}%"></i></div><span>${bn(p.r)}/${bn(p.t)}</span></div>`}).join('');
+  $('sql-board').innerHTML = `<div class="board"><div class="big"><div>SQL মোট নম্বর</div><div class="n">${bn(s.r)}<small>/${bn(s.t)}</small></div><div class="pc">${bn(pct(s.r,s.t))}% · সঠিক ${bn(s.r)} · ভুল/খালি ${bn(s.t-s.r)}</div></div><div class="rows">${rows}</div><div class="acts"><button class="btn dark sm" data-copy>ফলাফল কপি করো</button><span class="info">প্রতিটি প্রশ্নের নিচে যাচাইয়ের ফল ও সঠিক কোয়েরি দেখো।</span></div></div>`;
+}
+function runOne(id){
+  const t = TBY[id], code = $('code-'+id).value.trim(), out = $('out-'+id);
+  if (!code){ out.innerHTML = '<p class="info">আগে কোয়েরি লেখো।</p>'; return; }
+  try{
+    if (t.type==='modify'){
+      const r = runTask(t, code);
+      out.innerHTML = `<p class="info" style="margin:0 0 4px">কোয়েরি চলেছে। পরিবর্তনের পর Table:</p>${tableHtml(r)}`;
+    } else out.innerHTML = tableHtml(runTask(t, code));
+  }catch(e){ out.innerHTML = `<div class="err">Error: ${esc(e.message)}</div>`; }
+}
+function submitSql(){
+  const left = TASKS.filter(t=>!(state.sql.code[t.id]||'').trim()).length;
+  const go = ()=>{
+    TASKS.forEach(t=>{ const g = grade(t, state.sql.code[t.id]); state.sql.res[t.id] = {ok:g.ok, why:g.why||''}; });
+    state.sql.done = true; save(); renderSql();
+    $('sql-board').scrollIntoView({behavior:'smooth'});
+  };
+  ask('কোয়েরি জমা দেবে?', left ? `${bn(left)}টি প্রশ্নের কোয়েরি এখনো লেখা হয়নি। এগুলো শূন্য ধরা হবে।` : 'জমা দেওয়ার পর কোয়েরি আর বদলানো যাবে না।', go);
+}
+
+/* ---------- common ---------- */
+let onYes = null;
+function ask(t, p, fn){ $('m-t').textContent=t; $('m-p').textContent=p; onYes=fn; $('modal').hidden=false; $('m-yes').focus(); }
+function closeModal(){ $('modal').hidden=true; onYes=null; }
+function toast(msg){ const el=$('toast'); el.textContent=msg; el.hidden=false; clearTimeout(toast.t); toast.t=setTimeout(()=>el.hidden=true,2200); }
+function summary(){
+  const lines = [`HSC ICT অধ্যায় ৬ — পরীক্ষার ফলাফল`, `নাম: ${state.name||'—'}`, `রোল: ${state.roll||'—'}`];
+  if (state.mcq.done){ const s=mcqScore(); lines.push(`MCQ: ${bn(s.r)}/${bn(s.t)} (${bn(pct(s.r,s.t))}%)`); }
+  if (state.sql.done){ const s=sqlScore(); lines.push(`SQL: ${bn(s.r)}/${bn(s.t)} (মৌলিক ${bn(s.g.basic.r)}/${bn(s.g.basic.t)}, Joining ${bn(s.g.join.r)}/${bn(s.g.join.t)})`); }
+  return lines.join('\n');
+}
+function route(){
+  const v = location.hash==='#sql' ? 'sql' : 'mcq';
+  $('v-mcq').hidden = v!=='mcq'; $('v-sql').hidden = v!=='sql';
+  for (const k of ['mcq','sql']){ const a=$('tab-'+k); if (k===v) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); }
+}
+
+function start(d){
+  if (d && d.mcq) load(d);
+  else { try{ const s = localStorage.getItem(KEY); if (s) load(JSON.parse(s)); }catch(e){} }
+  $('sname').value = state.name||''; $('roll').value = state.roll||'';
+  renderMcq(); route();
+  window.claude?.hot?.snapshot?.(()=>state);
+
+  $('sname').addEventListener('input', e=>{ state.name=e.target.value; save(); });
+  $('roll').addEventListener('input', e=>{ state.roll=e.target.value; save(); });
+  $('mcq-list').addEventListener('change', e=>{
+    const el = e.target; if (el.type!=='radio' || state.mcq.done) return;
+    state.mcq.ans[el.name] = +el.value; save(); mcqProgress();
+  });
+  $('qset').addEventListener('change', e=>{
+    const v = e.target.value, m = state.mcq;
+    const doit = ()=>{ state.mcq = freshMcq(v); save(); renderMcq(); };
+    if (Object.keys(m.ans).length && !m.done){ e.target.value = m.set; ask('প্রশ্ন সেট বদলাবে?', 'এখন পর্যন্ত দেওয়া উত্তরগুলো মুছে যাবে।', ()=>{ $('qset').value=v; doit(); }); $('m-yes').textContent='হ্যাঁ, বদলাও'; }
+    else doit();
+  });
+  for (const b of [$('mcq-submit'),$('mcq-submit2')]) b.addEventListener('click', ()=>{ submitMcq(); $('m-yes').textContent='হ্যাঁ, জমা দাও'; });
+  $('mcq-reset').addEventListener('click', ()=>{ ask('নতুন করে শুরু করবে?', 'সব উত্তর মুছে যাবে।', ()=>{ state.mcq = freshMcq(state.mcq.set); save(); renderMcq(); scrollTo({top:0}); }); $('m-yes').textContent='হ্যাঁ, শুরু করো'; });
+  for (const b of [$('sql-submit'),$('sql-submit2')]) b.addEventListener('click', ()=>{ submitSql(); $('m-yes').textContent='হ্যাঁ, জমা দাও'; });
+  $('sql-reset').addEventListener('click', ()=>{ ask('নতুন করে শুরু করবে?', 'সব কোয়েরি মুছে যাবে।', ()=>{ state.sql = {code:{}, done:false, res:{}}; save(); renderSql(); scrollTo({top:0}); }); $('m-yes').textContent='হ্যাঁ, শুরু করো'; });
+
+  const sl = $('sql-list');
+  sl.addEventListener('input', e=>{ const id = e.target.dataset.t; if (!id) return; state.sql.code[id] = e.target.value; save(); sqlProgress(); });
+  sl.addEventListener('keydown', e=>{
+    const ta = e.target; if (!ta.dataset || !ta.dataset.t) return;
+    if (e.key==='Enter' && (e.ctrlKey||e.metaKey)){ e.preventDefault(); runOne(ta.dataset.t); }
+    else if (e.key==='Tab' && !e.shiftKey && !ta.readOnly){ e.preventDefault(); const s=ta.selectionStart; ta.setRangeText('  ', s, ta.selectionEnd, 'end'); ta.dispatchEvent(new Event('input',{bubbles:true})); }
+  });
+  sl.addEventListener('click', e=>{
+    const r = e.target.closest('[data-run]'); if (r) return runOne(r.dataset.run);
+    const h = e.target.closest('[data-hint]'); if (h){ const el=$('hint-'+h.dataset.hint); el.hidden=!el.hidden; }
+  });
+  document.addEventListener('click', e=>{
+    if (!e.target.closest('[data-copy]')) return;
+    const txt = summary();
+    try{ navigator.clipboard.writeText(txt).then(()=>toast('ফলাফল কপি হয়েছে'), ()=>toast('কপি করা যায়নি')); }catch(_){ toast('কপি করা যায়নি'); }
+  });
+  $('m-no').addEventListener('click', closeModal);
+  $('m-yes').addEventListener('click', ()=>{ const f=onYes; closeModal(); f&&f(); });
+  $('modal').addEventListener('click', e=>{ if (e.target.id==='modal') closeModal(); });
+  addEventListener('keydown', e=>{ if (e.key==='Escape' && !$('modal').hidden) closeModal(); });
+  addEventListener('hashchange', route);
+
+  if (typeof initSqlJs !== 'function'){ $('sql-status').textContent = 'SQL ইঞ্জিন লোড করা যায়নি। ইন্টারনেট সংযোগ দেখে পেজটি আবার খোলো।'; return; }
+  initSqlJs().then(S=>{ SQL = S; $('sql-status').remove(); renderSql(); })
+    .catch(e=>{ $('sql-status').textContent = 'SQL ইঞ্জিন চালু করা যায়নি: '+e.message; });
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? null);
+}
+</script>
+</body>
+</html>
